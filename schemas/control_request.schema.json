@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recertia.local/cfd-search/control_request.schema.json",
+  "title": "cfd-search control request (SPEC S8.2)",
+  "description": "In-process control request. Envelope enforced here; per-operation params enforced by cfd_search.ai.control (hand validator, stdlib only).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "operation",
+    "params"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "request_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "operation": {"enum": ["snapshot_request", "probe_request", "abort_request"]},
+    "params": {"type": "object"}
+  }
+}

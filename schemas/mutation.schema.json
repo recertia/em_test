@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recertia.local/cfd-search/mutation.schema.json",
+  "title": "cfd-search AI mutation (SPEC S8.1)",
+  "description": "Whitelist mutation between runs. Shape enforced here; baseline-relative rules enforced by cfd_search.ai.mutations (hand validator, stdlib only).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mutation_id",
+    "changes"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "mutation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\.\\.?$)[^/\\\\]+$"
+    },
+    "changes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "material": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mu": {"type": "number"},
+            "rho": {"type": "number"}
+          }
+        },
+        "boundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "inflow_velocity": {"type": "number"},
+            "outlet_pressure_pa": {"type": "number"}
+          }
+        },
+        "grid_refinement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["factors"],
+          "properties": {
+            "factors": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {"type": "number"},
+                "y": {"type": "number"},
+                "z": {"type": "number"}
+              }
+            }
+          }
+        },
+        "geometry_parameters": {
+          "type": "object",
+          "additionalProperties": {"type": "number"}
+        },
+        "time": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scheme": {"enum": ["explicit-ref", "ab2-cn"]},
+            "cfl_target": {"type": "number"}
+          }
+        }
+      }
+    }
+  }
+}

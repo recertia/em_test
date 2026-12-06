@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recertia.local/cfd-search/config.schema.json",
+  "title": "cfd-search run configuration (SPEC S7.1, M0 subset)",
+  "description": "Normative shape of a production run configuration. Enforced by cfd_search.serialize.config (hand validator, stdlib only); no network resolution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "benchmark_id",
+    "sensitivity_run",
+    "domain",
+    "materials",
+    "boundary_conditions",
+    "geometry",
+    "initial_condition",
+    "body_force",
+    "time",
+    "pressure",
+    "checkpoint",
+    "outputs",
+    "features",
+    "probes",
+    "random",
+    "characteristics",
+    "limits",
+    "baseline_mutation_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "run_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$"},
+    "benchmark_id": {"type": ["string", "null"]},
+    "sensitivity_run": {"type": "boolean"},
+    "steady": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["residual_tolerance", "sustain_steps", "max_steps"],
+      "properties": {
+        "residual_tolerance": {"type": "number", "exclusiveMinimum": 0},
+        "sustain_steps": {"type": "integer", "minimum": 1},
+        "max_steps": {"type": "integer", "minimum": 1}
+      }
+    },
+    "domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bounds", "cells"],
+      "properties": {
+        "bounds": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+        },
+        "cells": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"type": "integer", "minimum": 4}
+        }
+      }
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rho", "mu"],
+      "properties": {
+        "rho": {"type": "number", "exclusiveMinimum": 0},
+        "mu": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "boundary_conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x_min", "x_max", "y_min", "y_max", "z_min", "z_max"],
+      "properties": {
+        "x_min": {"$ref": "#/$defs/face"},
+        "x_max": {"$ref": "#/$defs/face"},
+        "y_min": {"$ref": "#/$defs/face"},
+        "y_max": {"$ref": "#/$defs/face"},
+        "z_min": {"$ref": "#/$defs/face"}
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tier", "sdf", "parameters"],
+      "properties": {
+        "tier": {"enum": ["none", "A", "B", "C"]},
+        "sdf": {"type": ["object", "string"]},
+        "parameters": {"type": "object"}
+      }
+    },
+    "initial_condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["velocity", "pressure"],
+      "properties": {
+        "velocity": {
+          "type": "object",
+          "required": ["kind"],
+          "properties": {
+            "kind": {"enum": ["zero", "uniform", "named_analytic"]},
+            "vector": {"type": "array", "minItems": 3, "maxItems": 3},
+            "analytic_id": {"type": "string"}
+          }
+        },
+        "pressure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {"kind": {"enum": ["zero", "projected_initial"]}}
+        }
+      }
+    },
+    "body_force": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["none", "constant", "manufactured"]},
+        "vector_acceleration": {"type": "array", "minItems": 3, "maxItems": 3},
+        "manufactured_id": {"type": "string"}
+      }
+    },
+    "time": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scheme", "run_mode", "t_end", "dt_mode", "dt_fixed", "cfl_target", "max_steps"],
+      "properties": {
+        "scheme": {"enum": ["explicit-ref", "ab2-cn"]},
+        "run_mode": {"enum": ["unsteady", "steady"]},
+        "t_end": {"type": "number", "exclusiveMinimum": 0},
+        "dt_mode": {"enum": ["computed", "fixed"]},
+        "dt_fixed": {"type": ["number", "null"]},
+        "cfl_target": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "max_steps": {"type": "integer", "minimum": 1}
+      }
+    },
+    "pressure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method"],
+      "properties": {
+        "method": {"enum": ["auto", "direct", "pcg"]},
+        "rtol": {"type": "number", "exclusiveMinimum": 0},
+        "max_iter": {"type": "integer", "minimum": 1}
+      }
+    },
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["interval_steps", "directory"],
+      "properties": {
+        "interval_steps": {"type": "integer", "minimum": 1},
+        "directory": {"type": "string", "minLength": 1}
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["directory", "snapshot_interval_steps", "feature_interval_steps", "overwrite_policy", "stl"],
+      "properties": {
+        "directory": {"type": "string", "minLength": 1},
+        "snapshot_interval_steps": {"type": "integer", "minimum": 0},
+        "feature_interval_steps": {"type": "integer", "minimum": 0},
+        "overwrite_policy": {"const": "reject"},
+        "stl": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled"],
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "path": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["q_threshold", "report_wall_shear"],
+      "properties": {
+        "q_threshold": {"type": "number"},
+        "report_wall_shear": {"type": "boolean"}
+      }
+    },
+    "probes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "indices"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "indices": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "integer", "minimum": 0}}
+        }
+      }
+    },
+    "random": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seed"],
+      "properties": {"seed": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615}}
+    },
+    "characteristics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["characteristic_velocity", "forcing_velocity", "ke_bound"],
+      "properties": {
+        "characteristic_velocity": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "forcing_velocity": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "ke_bound": {"type": ["number", "null"], "exclusiveMinimum": 0}
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_cells", "memory_budget_bytes"],
+      "properties": {
+        "max_cells": {"type": "integer", "minimum": 1},
+        "memory_budget_bytes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "baseline_mutation_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inflow_velocity_range", "outlet_pressure_range_pa"],
+      "properties": {
+        "inflow_velocity_range": {
+          "type": ["array", "null"],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "number"}
+        },
+        "outlet_pressure_range_pa": {
+          "type": ["array", "null"],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "number"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "face": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "normal_value", "tangential_values", "pressure_type", "pressure_value"],
+      "properties": {
+        "type": {
+          "enum": ["periodic", "no_slip", "moving_wall", "prescribed_velocity", "slip", "uniform_inflow", "convective_outflow", "pressure_outlet"]
+        },
+        "normal_value": {"type": "number"},
+        "tangential_values": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+        "pressure_type": {"enum": ["periodic", "neumann", "dirichlet"]},
+        "pressure_value": {"type": "number"}
+      }
+    }
+  }
+}

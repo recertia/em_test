@@ -1,0 +1,9 @@
+cd tp-muse-cfd-01
+uv lock                 # generates uv.lock, do not hand-write
+chmod +x scripts/setup.sh
+./scripts/setup.sh      # uv sync --locked, ruff, mypy, freeze, docker build + real digest
+python scripts/generate_corpora.py
+python -m eval_harness.freeze_assets
+# Pilot rubrics on 10 items, check kappa>=0.6, sign ENTRY_CHECKLIST.md
+# Implement MuseHarness.run() in muse_session/harness.py
+python scripts/run_phase_a.py  # TC-T01,T02,T04,T05,H01-H03,M01,M04,S01/S02

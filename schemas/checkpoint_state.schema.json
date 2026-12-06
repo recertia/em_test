@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recertia.local/cfd-search/checkpoint_state.schema.json",
+  "title": "cfd-search checkpoint state.json (SPEC S7.5)",
+  "description": "Restart-authoritative scalar state. Enforced on checkpoint load.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "step", "sim_time", "dt", "segment_id", "halving_count", "cfl_target", "scheme", "rng", "run_id", "parent_run_id", "parent_checkpoint_ref", "mutation_lineage_ref"],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "step": {"type": "integer", "minimum": 0},
+    "sim_time": {"type": "number"},
+    "dt": {"type": "number", "exclusiveMinimum": 0},
+    "segment_id": {"type": "integer", "minimum": 0},
+    "halving_count": {"type": "integer", "minimum": 0},
+    "cfl_target": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+    "scheme": {"enum": ["explicit-ref", "ab2-cn"]},
+    "rng": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "seed", "state"],
+      "properties": {
+        "algorithm": {"const": "PCG64"},
+        "seed": {"type": "integer", "minimum": 0},
+        "state": {"type": ["object", "null"]}
+      }
+    },
+    "run_id": {"type": "string", "minLength": 1},
+    "parent_run_id": {"type": ["string", "null"]},
+    "parent_checkpoint_ref": {"type": ["string", "null"]},
+    "mutation_lineage_ref": {"type": ["string", "null"]}
+  }
+}

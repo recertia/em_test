@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "g01-mms-32-explicit-ref",
+  "benchmark_id": null,
+  "sensitivity_run": false,
+  "domain": {
+    "bounds": [[0.0, 6.283185307179586], [0.0, 6.283185307179586], [0.0, 6.283185307179586]],
+    "cells": [32, 32, 32]
+  },
+  "materials": {"rho": 1.0, "mu": 0.1},
+  "boundary_conditions": {
+    "x_min": {"type": "periodic", "normal_value": 0.0, "tangential_values": [0.0, 0.0], "pressure_type": "periodic", "pressure_value": 0.0},
+    "x_max": {"type": "periodic", "normal_value": 0.0, "tangential_values": [0.0, 0.0], "pressure_type": "periodic", "pressure_value": 0.0},
+    "y_min": {"type": "periodic", "normal_value": 0.0, "tangential_values": [0.0, 0.0], "pressure_type": "periodic", "pressure_value": 0.0},
+    "y_max": {"type": "periodic", "normal_value": 0.0, "tangential_values": [0.0, 0.0], "pressure_type": "periodic", "pressure_value": 0.0},
+    "z_min": {"type": "periodic", "normal_value": 0.0, "tangential_values": [0.0, 0.0], "pressure_type": "periodic", "pressure_value": 0.0},
+    "z_max": {"type": "periodic", "normal_value": 0.0, "tangential_values": [0.0, 0.0], "pressure_type": "periodic", "pressure_value": 0.0}
+  },
+  "geometry": {"tier": "none", "sdf": "none", "parameters": {}},
+  "initial_condition": {
+    "velocity": {"kind": "named_analytic", "analytic_id": "mms_b1"},
+    "pressure": {"kind": "zero"}
+  },
+  "body_force": {"kind": "manufactured", "manufactured_id": "mms_b1"},
+  "time": {
+    "scheme": "explicit-ref",
+    "run_mode": "unsteady",
+    "t_end": 1.0,
+    "dt_mode": "fixed",
+    "dt_fixed": 0.001,
+    "cfl_target": 0.5,
+    "max_steps": 100000
+  },
+  "pressure": {"method": "auto"},
+  "checkpoint": {"interval_steps": 100, "directory": "checkpoints"},
+  "outputs": {
+    "directory": "outputs/g01-mms-32-explicit-ref",
+    "snapshot_interval_steps": 0,
+    "feature_interval_steps": 0,
+    "overwrite_policy": "reject",
+    "stl": {"enabled": false}
+  },
+  "features": {"q_threshold": 1.0, "report_wall_shear": false},
+  "probes": [
+    {"name": "corner_000", "indices": [0, 0, 0]},
+    {"name": "corner_max", "indices": [31, 31, 31]}
+  ],
+  "random": {"seed": 12345},
+  "characteristics": {"characteristic_velocity": null, "forcing_velocity": null, "ke_bound": null},
+  "limits": {"max_cells": 32768, "memory_budget_bytes": 7864320},
+  "baseline_mutation_policy": {"inflow_velocity_range": null, "outlet_pressure_range_pa": null}
+}

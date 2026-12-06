@@ -1,0 +1,593 @@
+{
+  "spec": "SPEC-CFD-2.6",
+  "source": "docs/SPEC.md",
+  "source_sha256": "1e24d223cbaa01b1db469dfaacfc8f6ca8472c744db6c4c129a60cebef6908f5",
+  "generator": "scripts/generate_derivatives.py",
+  "records": [
+    {
+      "id": "SYS-OP-01",
+      "section": "S16",
+      "expectation": "M0/PR Operators: OP-01 div-grad/curl-grad/adjointness ->1e-11"
+    },
+    {
+      "id": "SYS-OP-02",
+      "section": "S16",
+      "expectation": "OP-02 direct vs assembled Laplacian ->1e-11"
+    },
+    {
+      "id": "SYS-OP-03",
+      "section": "S16",
+      "expectation": "OP-03 BC matrix -> normal exact + Annex E reconstruction pins"
+    },
+    {
+      "id": "SYS-OP-04",
+      "section": "S16",
+      "expectation": "OP-04 inflow-no-outlet, invalid direct (incl. Dirichlet axis) -> explicit reject"
+    },
+    {
+      "id": "SYS-OP-05",
+      "section": "S16",
+      "expectation": "OP-05 each Annex A pair vs assembled ->1e-11"
+    },
+    {
+      "id": "SYS-OP-06",
+      "section": "S16",
+      "expectation": "OP-06 skew-symmetry -><=1e-11"
+    },
+    {
+      "id": "SYS-OP-07",
+      "section": "S16",
+      "expectation": "OP-07 Annex E manufactured linear tangential field (no-slip/moving/slip) ->1e-12"
+    },
+    {
+      "id": "SYS-POIS-01",
+      "section": "S16",
+      "expectation": "POIS-01 enclosed box -> mean-zero phi/component"
+    },
+    {
+      "id": "SYS-POIS-02",
+      "section": "S16",
+      "expectation": "POIS-02 incompatible RHS incl. B_c fail -> detected"
+    },
+    {
+      "id": "SYS-POIS-03",
+      "section": "S16",
+      "expectation": "POIS-03 direct vs PCG ->1e-10"
+    },
+    {
+      "id": "SYS-POIS-04",
+      "section": "S16",
+      "expectation": "POIS-04 forced PCG non-conv -> step rejected, ckpt intact"
+    },
+    {
+      "id": "SYS-POIS-05",
+      "section": "S16",
+      "expectation": "POIS-05 two Tier B components -> per-comp gauge/compat"
+    },
+    {
+      "id": "SYS-MMS-02",
+      "section": "S16",
+      "expectation": "MMS-02, MMS-03 -> S14 gates"
+    },
+    {
+      "id": "SYS-MMS-03",
+      "section": "S16",
+      "expectation": "MMS-02, MMS-03 -> S14 gates"
+    },
+    {
+      "id": "SYS-MMS-01",
+      "section": "S16",
+      "expectation": "M1 Solver: MMS-01, MMS-04 -> S13 temporal/spatial gates"
+    },
+    {
+      "id": "SYS-MMS-04",
+      "section": "S16",
+      "expectation": "M1 Solver: MMS-01, MMS-04 -> S13 temporal/spatial gates"
+    },
+    {
+      "id": "SYS-TIME-01",
+      "section": "S16",
+      "expectation": "TIME-01 S5.6 bootstrap (stage pressure, history) correct"
+    },
+    {
+      "id": "SYS-TIME-02",
+      "section": "S16",
+      "expectation": "TIME-02 mid-segment CFL -> no step, halve/restart, fail after 3"
+    },
+    {
+      "id": "SYS-TIME-03",
+      "section": "S16",
+      "expectation": "TIME-03 zero-vel -> dt fallback+ warning"
+    },
+    {
+      "id": "SYS-TIME-04",
+      "section": "S16",
+      "expectation": "TIME-04 restart w/o history -> S5.6+log"
+    },
+    {
+      "id": "SYS-TIME-05",
+      "section": "S16",
+      "expectation": "TIME-05 landing step -> exact t, flush, logged"
+    },
+    {
+      "id": "SYS-BENCH-01",
+      "section": "S16",
+      "expectation": "BENCH-01..06: S15 gates"
+    },
+    {
+      "id": "SYS-BENCH-02",
+      "section": "S16",
+      "expectation": "BENCH-01..06: S15 gates"
+    },
+    {
+      "id": "SYS-BENCH-03",
+      "section": "S16",
+      "expectation": "BENCH-01..06: S15 gates"
+    },
+    {
+      "id": "SYS-BENCH-04",
+      "section": "S16",
+      "expectation": "BENCH-01..06: S15 gates"
+    },
+    {
+      "id": "SYS-BENCH-05",
+      "section": "S16",
+      "expectation": "BENCH-01..06: S15 gates BENCH-05 Ghia metric = hand value"
+    },
+    {
+      "id": "SYS-BENCH-06",
+      "section": "S16",
+      "expectation": "BENCH-01..06: S15 gates BENCH-06 registry IDs/files/provenance/hash valid pre-solve"
+    },
+    {
+      "id": "SYS-INV-01",
+      "section": "S16",
+      "expectation": "Invariants: INV-01 planted div+wall -> both detected"
+    },
+    {
+      "id": "SYS-INV-02",
+      "section": "S16",
+      "expectation": "INV-02 U_ref fallback, no div0"
+    },
+    {
+      "id": "SYS-INV-03",
+      "section": "S16",
+      "expectation": "INV-03 NaN -> boundary abort, ckpt flush, diverged"
+    },
+    {
+      "id": "SYS-INV-04",
+      "section": "S16",
+      "expectation": "INV-04 diagnostics logged, not gate"
+    },
+    {
+      "id": "SYS-INV-05",
+      "section": "S16",
+      "expectation": "INV-05 zero-init driven -> KE_bound from forcing"
+    },
+    {
+      "id": "SYS-CFG-01",
+      "section": "S16",
+      "expectation": "Config/Ser/Restart (M0 subset, M2): CFG-01 each required field omitted + unknown top field -> reject"
+    },
+    {
+      "id": "SYS-CFG-02",
+      "section": "S16",
+      "expectation": "CFG-02 bad fixed dt/missing budget -> reject pre-allocation"
+    },
+    {
+      "id": "SYS-SER-01",
+      "section": "S16",
+      "expectation": "SER-01 HDF5 round-trip identical"
+    },
+    {
+      "id": "SYS-SER-02",
+      "section": "S16",
+      "expectation": "SER-02 mid-write fail -> prior intact, run continues"
+    },
+    {
+      "id": "SYS-SER-03",
+      "section": "S16",
+      "expectation": "SER-03 /fields/p != /checkpoint/phi -> S1 on load"
+    },
+    {
+      "id": "SYS-SER-04",
+      "section": "S16",
+      "expectation": "SER-04 schemas+golden: valid pass, invalid reject w/ reason"
+    },
+    {
+      "id": "SYS-SER-05",
+      "section": "S16",
+      "expectation": "SER-05 STL cube+empty mask: counts/area analytic no trimesh -> explicit fail"
+    },
+    {
+      "id": "SYS-CKPT-01",
+      "section": "S16",
+      "expectation": "CKPT-01 restart w/ history -> matches uninterrupted to solver tol"
+    },
+    {
+      "id": "SYS-CKPT-02",
+      "section": "S16",
+      "expectation": "CKPT-02 missing manifest -> absent"
+    },
+    {
+      "id": "SYS-CKPT-03",
+      "section": "S16",
+      "expectation": "CKPT-03 major/minor mismatch -> error/migrator"
+    },
+    {
+      "id": "SYS-CKPT-04",
+      "section": "S16",
+      "expectation": "CKPT-04 .tmp crash + scheme mismatch -> ignored/rejected"
+    },
+    {
+      "id": "SYS-CKPT-05",
+      "section": "S16",
+      "expectation": "CKPT-05 restart precedence + t_end extension -> S7.5 rules, parent hashes"
+    },
+    {
+      "id": "SYS-DOC-01",
+      "section": "S16",
+      "expectation": "DOC-01 canonical SPEC vs ADR annexes vs generated test extract -> no normative divergence"
+    },
+    {
+      "id": "SYS-MUT-01",
+      "section": "S16",
+      "expectation": "AI/Sandbox M3: MUT-01 invalid mu/rho/nu/CFL/schema/JSON/whitelist -> reject+reason"
+    },
+    {
+      "id": "SYS-MUT-02",
+      "section": "S16",
+      "expectation": "MUT-02 successive +20% -> vs original baseline"
+    },
+    {
+      "id": "SYS-MUT-03",
+      "section": "S16",
+      "expectation": "MUT-03 refinement caps + .5 tie -> correct rounding, pre-solve reject"
+    },
+    {
+      "id": "SYS-MUT-04",
+      "section": "S16",
+      "expectation": "MUT-04 undeclared boundary mutation -> reject"
+    },
+    {
+      "id": "SYS-MUT-05",
+      "section": "S16",
+      "expectation": "MUT-05 baseline missing/hash -> fail closed"
+    },
+    {
+      "id": "SYS-AI-01",
+      "section": "S16",
+      "expectation": "AI-01 3 queued -> sequential order"
+    },
+    {
+      "id": "SYS-AI-02",
+      "section": "S16",
+      "expectation": "AI-02 cancel -> boundary, ckpt, no orphans"
+    },
+    {
+      "id": "SYS-AI-03",
+      "section": "S16",
+      "expectation": "AI-03 probe corner/out-of-range -> [k,j,i], reject not clip"
+    },
+    {
+      "id": "SYS-AI-04",
+      "section": "S16",
+      "expectation": "AI-04 planted invariant violation -> acceptance blocked"
+    },
+    {
+      "id": "SYS-AI-05",
+      "section": "S16",
+      "expectation": "AI-05 duplicate id/overflow/concurrent callers -> cached dup, reject, solver-thread only"
+    },
+    {
+      "id": "SYS-SBX-01",
+      "section": "S16",
+      "expectation": "SBX-01 validation >60s -> child killed, host+solve unaffected"
+    },
+    {
+      "id": "SYS-SBX-02",
+      "section": "S16",
+      "expectation": "SBX-02 traversal/injected/oversized -> blocked+logged"
+    },
+    {
+      "id": "SYS-SBX-03",
+      "section": "S16",
+      "expectation": "SBX-03 Docker cavity Re=1000 cycle -> unattended completion"
+    },
+    {
+      "id": "SYS-SBX-04",
+      "section": "S16",
+      "expectation": "SBX-04 Docker inspection -> S8.4 settings + real digests"
+    },
+    {
+      "id": "SYS-GEOM-01",
+      "section": "S16",
+      "expectation": "Geom/Features: GEOM-01 SDF analytic"
+    },
+    {
+      "id": "SYS-GEOM-02",
+      "section": "S16",
+      "expectation": "GEOM-02 Tier B cyl diagnostic only"
+    },
+    {
+      "id": "SYS-GEOM-03",
+      "section": "S16",
+      "expectation": "GEOM-03 Tier C 5-seed ab2-cn -> Cd/St (if binding)"
+    },
+    {
+      "id": "SYS-GEOM-04",
+      "section": "S16",
+      "expectation": "GEOM-04 pilot -> projection reported first"
+    },
+    {
+      "id": "SYS-GEOM-05",
+      "section": "S16",
+      "expectation": "GEOM-05 Tier A shear Poiseuille -> <3e-2"
+    },
+    {
+      "id": "SYS-GEOM-06",
+      "section": "S16",
+      "expectation": "GEOM-06 Tier C ghost manufactured linear field -> analytic recovered"
+    },
+    {
+      "id": "SYS-PERF-01",
+      "section": "S16",
+      "expectation": "Non-functional M5: PERF-01 S10 formula, excess refused pre-allocation"
+    },
+    {
+      "id": "SYS-PERF-02",
+      "section": "S16",
+      "expectation": "PERF-02 Release <8h or S2 items named"
+    },
+    {
+      "id": "SYS-PERF-03",
+      "section": "S16",
+      "expectation": "PERF-03 (M1) cost pilots: steps/s + Release projections w/ assumptions"
+    },
+    {
+      "id": "SYS-REPRO-01",
+      "section": "S16",
+      "expectation": "REPRO-01 same config+seed -> solver tol"
+    },
+    {
+      "id": "SYS-OBS-01",
+      "section": "S16",
+      "expectation": "OBS-01 log fields present"
+    },
+    {
+      "id": "SYS-OBS-02",
+      "section": "S16",
+      "expectation": "OBS-02 frozen events only lineage hash chain unbroken"
+    },
+    {
+      "id": "SYS-SENS-01",
+      "section": "S16",
+      "expectation": "SENS-01 CFL .3/.5/.7, rtol 1e-6/1e-8/1e-10, both schemes -> JSON, labelled sensitivity/non-production"
+    },
+    {
+      "id": "GATE-S13-01",
+      "section": "S13",
+      "expectation": "Identities 1e-11 abs"
+    },
+    {
+      "id": "GATE-S13-02",
+      "section": "S13",
+      "expectation": "convection skew-symmetry 1e-11 abs (face inner product, ADR-006)"
+    },
+    {
+      "id": "GATE-S13-03",
+      "section": "S13",
+      "expectation": "tangential wall reconstruction 1e-12 abs"
+    },
+    {
+      "id": "GATE-S13-04",
+      "section": "S13",
+      "expectation": "MMS spatial order (finest pair) >=1.8"
+    },
+    {
+      "id": "GATE-S13-05",
+      "section": "S13",
+      "expectation": "temporal ab2-cn >=1.7, explicit-ref >=0.9"
+    },
+    {
+      "id": "GATE-S13-06",
+      "section": "S13",
+      "expectation": "Poiseuille Ny=64 rel L2 <1e-3"
+    },
+    {
+      "id": "GATE-S13-07",
+      "section": "S13",
+      "expectation": "Tier A wall shear Poiseuille Ny=32 rel err <3e-2"
+    },
+    {
+      "id": "GATE-S13-08",
+      "section": "S13",
+      "expectation": "Taylor-Green 64^3 KE within 3% of approved reference at t=5,10 + monotone decay (1e-10 rel/step)"
+    },
+    {
+      "id": "GATE-S13-09",
+      "section": "S13",
+      "expectation": "quasi-2D cavity metric <=3%"
+    },
+    {
+      "id": "GATE-S13-10",
+      "section": "S13",
+      "expectation": "true 3D cavity <=5%"
+    },
+    {
+      "id": "GATE-S13-11",
+      "section": "S13",
+      "expectation": "cylinder 5-seed mean Cd 1.25-1.45, St 0.16-0.18 (binding only per S15.3)"
+    },
+    {
+      "id": "GATE-S13-12",
+      "section": "S13",
+      "expectation": "Order p=log2(E_coarse/E_fine), all pairs published, gate on finest"
+    },
+    {
+      "id": "GATE-S13-13",
+      "section": "S13",
+      "expectation": "Rel L2 = ||a-b||2/max(||b||2,1e-30), cell-centred inner product unless sheet says otherwise"
+    },
+    {
+      "id": "GATE-S15-01",
+      "section": "S15",
+      "expectation": "H=1, Umax=1, Re_H=100 (nu=0.01)"
+    },
+    {
+      "id": "GATE-S15-02",
+      "section": "S15",
+      "expectation": "Umax = characteristic vel (U_ref=1) AND forcing vel (KE_bound=0.5), both in manifest"
+    },
+    {
+      "id": "GATE-S15-03",
+      "section": "S15",
+      "expectation": "u=Umax(1-(y/H)^2)"
+    },
+    {
+      "id": "GATE-S15-04",
+      "section": "S15",
+      "expectation": "G=2 nu Umax/H^2=0.02 (+x)"
+    },
+    {
+      "id": "GATE-S15-05",
+      "section": "S15",
+      "expectation": "Ny=16/32/64"
+    },
+    {
+      "id": "GATE-S15-06",
+      "section": "S15",
+      "expectation": "steady: max_faces|du|/dt<1e-8 x100 steps"
+    },
+    {
+      "id": "GATE-S15-07",
+      "section": "S15",
+      "expectation": "gate rel L2<1e-3 @Ny=64"
+    },
+    {
+      "id": "GATE-S15-08",
+      "section": "S15",
+      "expectation": "|tau_w|=mu*2Umax/H"
+    },
+    {
+      "id": "GATE-S15-09",
+      "section": "S15",
+      "expectation": "Taylor-Green: per. [0,2pi]^3, u=sin x cos y cos z, v=-cos x sin y cos z, w=0, nu=0.01, Re=100 (U0=L=1)"
+    },
+    {
+      "id": "GATE-S15-10",
+      "section": "S15",
+      "expectation": "KE within 3% @t=5,10"
+    },
+    {
+      "id": "GATE-S15-11",
+      "section": "S15",
+      "expectation": "32^3+64^3"
+    },
+    {
+      "id": "GATE-S15-12",
+      "section": "S15",
+      "expectation": "15.2 Cavities: quasi-2D: 3D solver, x,y[0,1], z per. Lz=1 Nz=8, z-invariant init, lid y=1 u=1, other walls no-slip, Re=1000, steady 1e-6 x100"
+    },
+    {
+      "id": "GATE-S15-13",
+      "section": "S15",
+      "expectation": "Compare u on x=0.5, v on y=0.5 at registered Ghia locations (linear interp. of cell-centred): per profile ||a-b||2/(sqrt(N) U_lid)<=0.03"
+    },
+    {
+      "id": "GATE-S15-14",
+      "section": "S15",
+      "expectation": "True 3D: unit cube, all no-slip, lid u=1, Re=1000, 48^3, registered reference, <=5% same metric"
+    },
+    {
+      "id": "GATE-S15-15",
+      "section": "S15",
+      "expectation": "x_max(x=16) convective outlet"
+    },
+    {
+      "id": "GATE-S15-16",
+      "section": "S15",
+      "expectation": "z per. Re_D=100"
+    },
+    {
+      "id": "GATE-S15-17",
+      "section": "S15",
+      "expectation": "t_end=160 D/U_inf"
+    },
+    {
+      "id": "GATE-S15-18",
+      "section": "S15",
+      "expectation": "base dx=dy=D/20, dz=Lz/8 (420x200x8) + one-seed D/28 sensitivity"
+    },
+    {
+      "id": "GATE-S15-19",
+      "section": "S15",
+      "expectation": "Perturbation: PCG64(seed) normals per A-component, (I-L_c)^-1 by exactly 20 Jacobi iters, discrete curl to faces, rescale RMS cell-centred =1e-3 U_inf, add, project, reset x_min"
+    },
+    {
+      "id": "GATE-S15-20",
+      "section": "S15",
+      "expectation": "Seeds {0,1,2,3,4}"
+    },
+    {
+      "id": "GATE-S15-21",
+      "section": "S15",
+      "expectation": "Outlet: c_out*=c_out^n-(U_conv dt/dx)(c_out^n-c_in^n), U_conv=U_inf, c_in = adjacent interior (matching indices), begin-of-step values"
+    },
+    {
+      "id": "GATE-S15-22",
+      "section": "S15",
+      "expectation": "Post-correction: uniform shift on outlet normal faces only -> net boundary flux 0 to 1e-12, logged"
+    },
+    {
+      "id": "GATE-S15-23",
+      "section": "S15",
+      "expectation": "vel gradient = linear least-squares over fluid+ ghost centres within 1.5max(dx,dy) (rank-deficient -> explicit failure)"
+    },
+    {
+      "id": "GATE-S15-24",
+      "section": "S15",
+      "expectation": "Cd=Fx/(.5 rho U_inf^2 D Lz), Cl likewise"
+    },
+    {
+      "id": "GATE-S15-25",
+      "section": "S15",
+      "expectation": "St: dominant FFT peak of Cl(t) + parabolic interp"
+    },
+    {
+      "id": "GATE-S15-26",
+      "section": "S15",
+      "expectation": "zero-crossing cross-check"
+    },
+    {
+      "id": "GATE-S15-27",
+      "section": "S15",
+      "expectation": "Average [50,t_end] D/U_inf"
+    },
+    {
+      "id": "GATE-S15-28",
+      "section": "S15",
+      "expectation": ">=10 complete Cl cycles required (<10 -> insufficient averaging S2, never silently extend)"
+    },
+    {
+      "id": "GATE-S15-29",
+      "section": "S15",
+      "expectation": "judged on 5-seed mean"
+    },
+    {
+      "id": "GATE-S15-30",
+      "section": "S15",
+      "expectation": "std(St)>0.01 flagged"
+    },
+    {
+      "id": "GATE-S15-31",
+      "section": "S15",
+      "expectation": "PILOT FIRST (SYS-GEOM-04: wall time, steps/s, 5-seed projection): over Release budget -> M4 blocked S2 pending ADR"
+    },
+    {
+      "id": "GATE-S15-32",
+      "section": "S15",
+      "expectation": "pilot never loosens gate/grid/window"
+    }
+  ]
+}

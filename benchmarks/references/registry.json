@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1.0",
+  "datasets": [
+    {
+      "dataset_id": "GHIA1982_RE1000_CENTERLINES",
+      "benchmark": "BENCH-02",
+      "quantity": "u along x=0.5 and v along y=0.5, Re=1000, 129x129 grid, 17 stations each",
+      "source_citation": "Ghia, Ghia & Shin (1982), J. Comput. Phys. 48:387-411, Tables I-II. DOI 10.1016/0021-9991(82)90058-4.",
+      "source_version": "kogakuin.ac.jp PDF scan (25 pages, 1333628 bytes), retrieved 2026-11-20, sha256:1D76E4636D24D0FAD41C7BDB5ED383E9B224B0BFE3AA0317CE7DFC50619F2D93; paper not redistributed",
+      "files": [
+        {
+          "path": "benchmarks/references/ghia1982_re1000_centerlines.csv",
+          "sha256": "7CB7527A76B572442C5B74751CC8A8118DBBA45B549B18C9D2E63203740345DB"
+        }
+      ],
+      "provenance": "See PROVENANCE_GHIA1982.md: primary transcription from paper Tables I-II, verified digit-for-digit against an independent transcription (34/34) plus three further spot sources.",
+      "transcription_procedure": "pypdf text extraction of Tables I-II; manual OCR-glitch resolution (leading-sign confusions, stray spaces); stations recorded as printed; programmatic 34-point comparison against the latticebmjax transcription (0 mismatches).",
+      "licence_note": "Reference numbers are published facts; transcribed values only, no paper content redistributed.",
+      "approval_status": "approved",
+      "approver": "Robert Schmidt (RS)",
+      "date": "2026-11-21"
+    },
+    {
+      "dataset_id": "TAYLOR_GREEN_RE100_REFERENCE",
+      "benchmark": "S15.1-TGV",
+      "quantity": "mean kinetic energy E(t) and dissipation eps(t), Re=100, t=0..10 in steps of 0.1 (101 rows)",
+      "source_citation": "COMPUTED FALLBACK (no published source found): dealiased pseudo-spectral DNS, 128^3, rotational form, RK4 dt=0.02, float64. See PROVENANCE_TGV.md S1-S2.",
+      "source_version": "generated 2026-11-21 with gv_spectral.py (numpy 2.5.5, CPython 3.12.13); scripts appended verbatim in PROVENANCE_TGV.md S6",
+      "files": [
+        {
+          "path": "benchmarks/references/tgv_re100_ke.csv",
+          "sha256": "68244159E9786E93A540E1A641E773022CE6DD4C928D22D0742B6A3740FEF6C2"
+        }
+      ],
+      "provenance": "See PROVENANCE_TGV.md: external search found no triple-verifiable Re=100 KE source (Brachet/van Rees/JHTDB/Fehn all excluded with reasons); fallback verified by 64/96/128 resolution trio (128-vs-96: 3e-9/7e-9 at t=5/10), skew-symmetric cross-check (bitwise), dt-halving (1e-10), energy budget, spectrum tail. No BENCH number assigned yet (no TGV gate test exists); CSV shape t,KE,dissipation served by the loader's series parser.",
+      "transcription_procedure": "Direct float64 repr dump of the 128^3 run history sampled every 0.1 in t (t=5/10 on exact steps); no hand transcription, no rounding beyond repr; E(0)=0.125 to 1 ULP.",
+      "licence_note": "Computed values generated for this project; no third-party content redistributed.",
+      "approval_status": "approved",
+      "approver": "Robert Schmidt (RS)",
+      "date": "2026-11-22"
+    }
+  ]
+}

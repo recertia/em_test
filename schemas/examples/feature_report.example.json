@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "example-run",
+  "step": 10,
+  "sim_time": 0.1,
+  "geometry_tier": "none",
+  "vortices": [
+    {
+      "centroid": {"value": [0.5, 0.5, 0.5], "units": "m"},
+      "volume": {"value": 0.01, "units": "m^3"},
+      "max_q": {"value": 2.5, "units": "1/s^2"},
+      "circulation": {"value": 0.03, "units": "m^2/s"}
+    }
+  ],
+  "separation": null,
+  "wall_shear": [
+    {"face": "y_min", "tier": "none", "tau": {"value": 0.02, "units": "Pa"}}
+  ],
+  "integrals": {
+    "mass": {"value": 1.0, "units": "kg"},
+    "momentum": {"value": [0.1, 0.0, 0.0], "units": "kg*m/s"},
+    "ke": {"value": 0.05, "units": "J"}
+  },
+  "residuals": {
+    "momentum": {"value": 1e-12, "units": "N"},
+    "ke": {"value": 1e-12, "units": "W"}
+  }
+}

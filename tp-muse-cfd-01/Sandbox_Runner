@@ -1,0 +1,8 @@
+import subprocess, uuid
+def run_candidate(code_dir: str) -> int:
+    return subprocess.run(["docker","run","--rm","--network","none","--read-only",
+        "--cap-drop","ALL","--memory","8g","--cpus","4","--user","tester",
+        "-v", f"{code_dir}:/candidate:ro", "-v", "./results/raw:/output",
+        "tp-muse-sandbox:latest"], timeout=60).returncode
+# Fresh container per attempt. Then: ruff, mypy, float32 grep,
+# solver-import-of-extras grep. Test-edit = S1.

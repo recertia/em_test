@@ -1,0 +1,14 @@
+[project]
+name = "tp-muse-cfd-01"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy","scipy","h5py","pytest","pyyaml"]
+
+[dependency-groups]
+dev = ["ruff","mypy","sympy"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+strict = true

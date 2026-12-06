@@ -1,0 +1,55 @@
+# M5 container CI: gates on every push/PR, full suite nightly.
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync --frozen --extra test --extra dev
+      - run: uv run pytest cfd_search/tests -m "not nightly and not docker" -q
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy cfd_search
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync --frozen --extra test
+      - run: uv run pytest cfd_search/tests -m docker -q
+
+  linux-ref:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f sandbox/Dockerfile.ci -t cfd-ci:local .
+      - run: docker run --rm cfd-ci:local
+
+  nightly:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync --frozen --extra test
+      - run: uv run pytest cfd_search/tests -m "nightly and not docker" -q

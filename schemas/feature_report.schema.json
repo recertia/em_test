@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recertia.local/cfd-search/feature_report.schema.json",
+  "title": "cfd-search feature report (SPEC S7.4)",
+  "description": "Schema-frozen feature report. Every physical quantity carries units.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "step", "sim_time", "geometry_tier", "vortices", "separation", "wall_shear", "integrals", "residuals"],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "run_id": {"type": "string", "minLength": 1},
+    "step": {"type": "integer", "minimum": 0},
+    "sim_time": {"type": "number"},
+    "geometry_tier": {"enum": ["none", "A", "B", "C"]},
+    "vortices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["centroid", "volume", "max_q", "circulation"],
+        "properties": {
+          "centroid": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "units"],
+            "properties": {
+              "value": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+              "units": {"const": "m"}
+            }
+          },
+          "volume": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "units"],
+            "properties": {"value": {"type": "number"}, "units": {"const": "m^3"}}
+          },
+          "max_q": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "units"],
+            "properties": {"value": {"type": "number"}, "units": {"const": "1/s^2"}}
+          },
+          "circulation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "units"],
+            "properties": {"value": {"type": "number"}, "units": {"const": "m^2/s"}}
+          }
+        }
+      }
+    },
+    "separation": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["location", "kind"],
+      "properties": {
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "units"],
+          "properties": {
+            "value": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+            "units": {"const": "m"}
+          }
+        },
+        "kind": {"type": "string"}
+      }
+    },
+    "wall_shear": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["face", "tier", "tau"],
+        "properties": {
+          "face": {"type": "string"},
+          "tier": {"type": "string"},
+          "tau": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "units"],
+            "properties": {"value": {"type": "number"}, "units": {"const": "Pa"}}
+          }
+        }
+      }
+    },
+    "integrals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mass", "momentum", "ke"],
+      "properties": {
+        "mass": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "units"],
+          "properties": {"value": {"type": "number"}, "units": {"const": "kg"}}
+        },
+        "momentum": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "units"],
+          "properties": {
+            "value": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+            "units": {"const": "kg*m/s"}
+          }
+        },
+        "ke": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "units"],
+          "properties": {"value": {"type": "number"}, "units": {"const": "J"}}
+        }
+      }
+    },
+    "residuals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["momentum", "ke"],
+      "properties": {
+        "momentum": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "units"],
+          "properties": {"value": {"type": "number"}, "units": {"const": "N"}}
+        },
+        "ke": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "units"],
+          "properties": {"value": {"type": "number"}, "units": {"const": "W"}}
+        }
+      }
+    }
+  }
+}

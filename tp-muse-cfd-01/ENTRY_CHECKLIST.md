@@ -1,0 +1,11 @@
+- [ ] H1-H7 thresholds signed off, frozen
+- [ ] Corpus A frozen + hashed
+- [ ] Corpus B: written by non-prompting tester, 2-SME labelled, adjudicated, hashed
+- [ ] Planted-defect library built, >=30% seeded in H01/review
+- [ ] Conflicting-source set (2.0 vs 2.6) built, order varied
+- [ ] Oracles built: deterministic parser, gold gates, hidden pytest, rubrics
+- [ ] Rubrics piloted on 10 items, kappa >=0.6
+- [ ] Environment recorded: Python 3.12, uv.lock hash, real Docker digest
+- [ ] Defect log S1-S4, trace capture, latency split implemented
+- [ ] UUT recorder works for muse_alone and muse_plus_tools
+Stop on: any S1, hash mismatch, harness change mid-cycle.

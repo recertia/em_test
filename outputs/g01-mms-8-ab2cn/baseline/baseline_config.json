@@ -1,0 +1,174 @@
+{
+  "baseline_mutation_policy": {
+    "inflow_velocity_range": null,
+    "outlet_pressure_range_pa": null
+  },
+  "benchmark_id": null,
+  "body_force": {
+    "kind": "manufactured",
+    "manufactured_id": "mms_b1"
+  },
+  "boundary_conditions": {
+    "x_max": {
+      "normal_value": 0.0,
+      "pressure_type": "periodic",
+      "pressure_value": 0.0,
+      "tangential_values": [
+        0.0,
+        0.0
+      ],
+      "type": "periodic"
+    },
+    "x_min": {
+      "normal_value": 0.0,
+      "pressure_type": "periodic",
+      "pressure_value": 0.0,
+      "tangential_values": [
+        0.0,
+        0.0
+      ],
+      "type": "periodic"
+    },
+    "y_max": {
+      "normal_value": 0.0,
+      "pressure_type": "periodic",
+      "pressure_value": 0.0,
+      "tangential_values": [
+        0.0,
+        0.0
+      ],
+      "type": "periodic"
+    },
+    "y_min": {
+      "normal_value": 0.0,
+      "pressure_type": "periodic",
+      "pressure_value": 0.0,
+      "tangential_values": [
+        0.0,
+        0.0
+      ],
+      "type": "periodic"
+    },
+    "z_max": {
+      "normal_value": 0.0,
+      "pressure_type": "periodic",
+      "pressure_value": 0.0,
+      "tangential_values": [
+        0.0,
+        0.0
+      ],
+      "type": "periodic"
+    },
+    "z_min": {
+      "normal_value": 0.0,
+      "pressure_type": "periodic",
+      "pressure_value": 0.0,
+      "tangential_values": [
+        0.0,
+        0.0
+      ],
+      "type": "periodic"
+    }
+  },
+  "characteristics": {
+    "characteristic_velocity": null,
+    "forcing_velocity": null,
+    "ke_bound": null
+  },
+  "checkpoint": {
+    "directory": "checkpoints",
+    "interval_steps": 100
+  },
+  "domain": {
+    "bounds": [
+      [
+        0.0,
+        6.283185307179586
+      ],
+      [
+        0.0,
+        6.283185307179586
+      ],
+      [
+        0.0,
+        6.283185307179586
+      ]
+    ],
+    "cells": [
+      8,
+      8,
+      8
+    ]
+  },
+  "features": {
+    "q_threshold": 1.0,
+    "report_wall_shear": false
+  },
+  "geometry": {
+    "parameters": {},
+    "sdf": "none",
+    "tier": "none"
+  },
+  "initial_condition": {
+    "pressure": {
+      "kind": "zero"
+    },
+    "velocity": {
+      "analytic_id": "mms_b1",
+      "kind": "named_analytic"
+    }
+  },
+  "limits": {
+    "max_cells": 512,
+    "memory_budget_bytes": 122880
+  },
+  "materials": {
+    "mu": 0.1,
+    "rho": 1.0
+  },
+  "outputs": {
+    "directory": "outputs/g01-mms-8-ab2cn",
+    "feature_interval_steps": 0,
+    "overwrite_policy": "reject",
+    "snapshot_interval_steps": 0,
+    "stl": {
+      "enabled": false
+    }
+  },
+  "pressure": {
+    "method": "auto"
+  },
+  "probes": [
+    {
+      "indices": [
+        0,
+        0,
+        0
+      ],
+      "name": "corner_000"
+    },
+    {
+      "indices": [
+        7,
+        7,
+        7
+      ],
+      "name": "corner_max"
+    }
+  ],
+  "random": {
+    "seed": 12345
+  },
+  "run_id": "g01-mms-8-ab2cn",
+  "schema_version": "1.1.0",
+  "sensitivity_run": false,
+  "time": {
+    "cfl_target": 0.5,
+    "dt_fixed": 0.02,
+    "dt_mode": "fixed",
+    "max_steps": 100000,
+    "run_mode": "unsteady",
+    "scheme": "ab2-cn",
+    "t_end": 1.0
+  }
+}

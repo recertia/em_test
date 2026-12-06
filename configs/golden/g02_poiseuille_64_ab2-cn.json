@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "g02-poiseuille-64-ab2cn",
+  "benchmark_id": "poiseuille",
+  "sensitivity_run": false,
+  "domain": {
+    "bounds": [[0.0, 1.0], [-1.0, 1.0], [0.0, 1.0]],
+    "cells": [8, 64, 8]
+  },
+  "materials": {"rho": 1.0, "mu": 0.01},
+  "boundary_conditions": {
+    "x_min": {"type": "periodic", "normal_value": 0.0, "tangential_values": [0.0, 0.0], "pressure_type": "periodic", "pressure_value": 0.0},
+    "x_max": {"type": "periodic", "normal_value": 0.0, "tangential_values": [0.0, 0.0], "pressure_type": "periodic", "pressure_value": 0.0},
+    "y_min": {"type": "no_slip", "normal_value": 0.0, "tangential_values": [0.0, 0.0], "pressure_type": "neumann", "pressure_value": 0.0},
+    "y_max": {"type": "no_slip", "normal_value": 0.0, "tangential_values": [0.0, 0.0], "pressure_type": "neumann", "pressure_value": 0.0},
+    "z_min": {"type": "periodic", "normal_value": 0.0, "tangential_values": [0.0, 0.0], "pressure_type": "periodic", "pressure_value": 0.0},
+    "z_max": {"type": "periodic", "normal_value": 0.0, "tangential_values": [0.0, 0.0], "pressure_type": "periodic", "pressure_value": 0.0}
+  },
+  "geometry": {"tier": "none", "sdf": "none", "parameters": {}},
+  "initial_condition": {
+    "velocity": {"kind": "zero"},
+    "pressure": {"kind": "zero"}
+  },
+  "body_force": {"kind": "constant", "vector_acceleration": [0.02, 0.0, 0.0]},
+  "time": {
+    "scheme": "ab2-cn",
+    "run_mode": "steady",
+    "t_end": 2000.0,
+    "dt_mode": "computed",
+    "dt_fixed": null,
+    "cfl_target": 0.5,
+    "max_steps": 100000
+  },
+  "steady": {"residual_tolerance": 1e-8, "sustain_steps": 100, "max_steps": 100000},
+  "pressure": {"method": "auto"},
+  "checkpoint": {"interval_steps": 1000, "directory": "checkpoints"},
+  "outputs": {
+    "directory": "outputs/g02-poiseuille-64-ab2cn",
+    "snapshot_interval_steps": 0,
+    "feature_interval_steps": 0,
+    "overwrite_policy": "reject",
+    "stl": {"enabled": false}
+  },
+  "features": {"q_threshold": 1.0, "report_wall_shear": true},
+  "probes": [],
+  "random": {"seed": 12345},
+  "characteristics": {"characteristic_velocity": 1.0, "forcing_velocity": 1.0, "ke_bound": null},
+  "limits": {"max_cells": 4096, "memory_budget_bytes": 983040},
+  "baseline_mutation_policy": {"inflow_velocity_range": null, "outlet_pressure_range_pa": null}
+}

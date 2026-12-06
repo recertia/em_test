@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recertia.local/cfd-search/checkpoint_manifest.schema.json",
+  "title": "cfd-search checkpoint manifest.json (SPEC S7.5)",
+  "description": "Per-checkpoint file manifest with hashes. No self-hash by construction.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "step", "sim_time", "run_id", "config_hash", "files"],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "step": {"type": "integer", "minimum": 0},
+    "sim_time": {"type": "number"},
+    "run_id": {"type": "string", "minLength": 1},
+    "config_hash": {"type": "string", "minLength": 1},
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9A-Fa-f]{64}$"}
+        }
+      }
+    }
+  }
+}

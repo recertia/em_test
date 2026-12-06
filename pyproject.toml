@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cfd-search"
+version = "1.0.0"
+description = "SPEC-CFD-2.6 incompressible CFD design-search pipeline (M0 operators)"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.12",
+  "h5py>=3.10",
+]
+
+[project.optional-dependencies]
+export = ["trimesh>=4.0"]
+amg = ["pyamg>=5.0"]
+viz = ["pyvista>=0.44"]
+dev = ["pytest>=8.0", "sympy>=1.12", "ruff>=0.4", "mypy>=1.11"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["cfd_search"]
+
+[tool.pytest.ini_options]
+testpaths = ["cfd_search/tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["sandbox"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+warn_return_any = false

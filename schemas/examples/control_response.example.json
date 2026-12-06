@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.1.0",
+  "request_id": "123e4567-e89b-12d3-a456-426614174000",
+  "status": "completed",
+  "step": 10,
+  "sim_time": 0.05,
+  "payload": {"u": 0.5, "v": 0.0, "w": 0.0, "p": 0.0},
+  "rejection_reason": null
+}

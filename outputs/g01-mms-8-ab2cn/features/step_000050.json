@@ -1,0 +1,38 @@
+{
+  "geometry_tier": "none",
+  "integrals": {
+    "ke": {
+      "units": "J",
+      "value": 15.089965607904572
+    },
+    "mass": {
+      "units": "kg",
+      "value": 248.05021344239853
+    },
+    "momentum": {
+      "units": "kg*m/s",
+      "value": [
+        -8.740438859741601e-17,
+        1.7615346009633072e-15,
+        -1.3446829014987078e-17
+      ]
+    }
+  },
+  "residuals": {
+    "ke": {
+      "units": "W",
+      "value": 7.218728744755407
+    },
+    "momentum": {
+      "units": "N",
+      "value": 0.02951902403814482
+    }
+  },
+  "run_id": "g01-mms-8-ab2cn",
+  "schema_version": "1.1.0",
+  "separation": null,
+  "sim_time": 1.0,
+  "step": 50,
+  "vortices": [],
+  "wall_shear": []
+}

@@ -1,0 +1,43 @@
+{
+  "baseline_config_hash": "e05b03f0681e6bacb59dc2562800b6f13eea318c41c0f7fb99e3caea37065d77",
+  "baseline_config_ref": "baseline/baseline_config.json",
+  "benchmark_refs": null,
+  "config_hash": "e05b03f0681e6bacb59dc2562800b6f13eea318c41c0f7fb99e3caea37065d77",
+  "ended_at": "2026-11-22T23:26:21.923092+00:00",
+  "failure_detail": null,
+  "git_commit": null,
+  "ke_bound": 0.10669417382415923,
+  "l_ref": 6.283185307179586,
+  "lock_deps": {
+    "h5py": "3.16.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "mutation_log_ref": null,
+  "outcome": "completed",
+  "parent_checkpoint_manifest_hash": null,
+  "parent_checkpoint_refs": null,
+  "parent_fields_hash": null,
+  "parent_run_id": null,
+  "platform_info": {
+    "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "h5py_version": "3.16.0",
+    "memory": "unknown",
+    "numpy_version": "2.5.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.12.13",
+    "scipy_version": "1.18.1"
+  },
+  "pressure_solver": {
+    "method": "auto",
+    "per_axis": "direct:fft,fft,fft"
+  },
+  "run_id": "g01-mms-8-ab2cn",
+  "sandbox_mode": null,
+  "schema_version": "1.1.0",
+  "scheme": "ab2-cn",
+  "seed": 12345,
+  "sensitivity_run": false,
+  "started_at": "2026-11-22T23:26:21.796390+00:00",
+  "u_ref": 0.4619397662556434
+}

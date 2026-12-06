@@ -1,0 +1,11 @@
+results/raw/
+corpora/corpus_b/labels.jsonl
+.venv/
+__pycache__/
+*.pyc
+results/raw/
+results/cycles/*/artefacts.sha256.json
+corpora/corpus_b/cases.jsonl
+corpora/corpus_b/h01.jsonl
+.env
+sandbox/image.lock.json.tmp
